@@ -1,0 +1,32 @@
+---
+/**
+ * Depoimentos só entram com autorização de uso e conteúdo real.
+ * Deixe a lista vazia até o cliente enviar as avaliações — o componente
+ * não renderiza nada enquanto não houver depoimento verificado.
+ */
+type Testimonial = { quote: string; name: string; context: string };
+type Props = { items?: Testimonial[]; title?: string };
+const { items = [], title = 'Quem já pediu' } = Astro.props;
+---
+{
+  items.length > 0 && (
+    <section class="py-16 sm:py-20" aria-labelledby="depoimentos-title">
+      <div class="container-x">
+        <h2 id="depoimentos-title" class="text-3xl text-cream sm:text-4xl">
+          {title}
+        </h2>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          {items.map((item) => (
+            <figure class="card p-6">
+              <blockquote class="text-sm leading-relaxed text-cream-dim">“{item.quote}”</blockquote>
+              <figcaption class="mt-4 text-sm">
+                <span class="font-semibold text-cream">{item.name}</span>
+                <span class="block text-xs text-muted">{item.context}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

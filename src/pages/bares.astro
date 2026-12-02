@@ -1,0 +1,8 @@
+---
+import PersonaPage from '../layouts/PersonaPage.astro';
+import { personas } from '../data/personas';
+
+const persona = personas.find((item) => item.slug === 'bares');
+if (!persona) throw new Error('Persona bares não encontrada');
+---
+<PersonaPage persona={persona} />

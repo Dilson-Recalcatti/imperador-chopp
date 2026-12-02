@@ -1,0 +1,102 @@
+---
+import SectionHeading from './SectionHeading.astro';
+type Props = { compact?: boolean; title?: string; description?: string };
+const {
+  compact = false,
+  title = 'Quantos litros o seu evento precisa?',
+  description = 'Ajuste os números e veja a sugestão na hora. O cálculo já considera 10% de folga para imprevisto.',
+} = Astro.props;
+
+// Valores iniciais batem com o cálculo do script (80 convidados, 5h, 70%, 0,6 L/h).
+const initialLiters = Math.ceil((80 * 0.7 * 0.6 * 5 * 1.1) / 5) * 5;
+const initialBarrels = Math.ceil(initialLiters / 50);
+const initialCups = Math.round(initialLiters / 0.3);
+---
+<section id="calculadora" class:list={['scroll-mt-24', compact ? 'py-10' : 'py-16 sm:py-20']} aria-labelledby="calc-title">
+  <div class="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+    <div>
+      <SectionHeading
+        eyebrow="Calculadora de volume"
+        title={title}
+        description={description}
+      />
+      <ul class="mt-6 space-y-2 text-sm text-cream-dim">
+        <li class="flex gap-2"><span class="text-gold-soft" aria-hidden="true">→</span> Serve para casamento, empresa, bar ou festa.</li>
+        <li class="flex gap-2"><span class="text-gold-soft" aria-hidden="true">→</span> Você recebe o volume e o número de barris.</li>
+        <li class="flex gap-2"><span class="text-gold-soft" aria-hidden="true">→</span> O time confirma o combo final no orçamento.</li>
+      </ul>
+    </div>
+
+    <div class="card p-6 sm:p-8" data-calculator>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="calc-guests" class="label">Convidados</label>
+          <input
+            id="calc-guests"
+            data-guests
+            class="field"
+            type="number"
+            inputmode="numeric"
+            min="10"
+            max="2000"
+            step="10"
+            value="80"
+          />
+        </div>
+        <div>
+          <label for="calc-hours" class="label">Duração (horas)</label>
+          <input
+            id="calc-hours"
+            data-hours
+            class="field"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="12"
+            step="1"
+            value="5"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="calc-share" class="label">
+            Quantos convidados bebem chopp? <output data-share-output class="font-normal text-gold-soft">70%</output>
+          </label>
+          <input
+            id="calc-share"
+            data-share
+            class="mt-1 w-full accent-[#d4a72c]"
+            type="range"
+            min="30"
+            max="100"
+            step="5"
+            value="70"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="calc-rate" class="label">Ritmo da festa</label>
+          <select id="calc-rate" data-rate class="field">
+            <option value="0.4">Tranquilo — 0,4 L por pessoa/hora</option>
+            <option value="0.6" selected>Animado — 0,6 L por pessoa/hora</option>
+            <option value="0.8">Festa forte — 0,8 L por pessoa/hora</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-gold/30 bg-gold/5 p-5" aria-live="polite" aria-atomic="true">
+        <p class="text-xs uppercase tracking-[0.18em] text-gold-soft">Sugestão de volume</p>
+        <p class="mt-2 font-display text-4xl text-cream"><span data-liters>{initialLiters}</span> L</p>
+        <p class="mt-1 text-sm text-cream-dim" data-barrels>≈ {initialBarrels} barris de 50 L · ou {Math.ceil(initialLiters / 30)} de 30 L</p>
+        <p class="mt-1 text-xs text-muted" data-cups>Equivale a cerca de {initialCups} copos de 300 ml.</p>
+      </div>
+
+      <a data-calc-cta href="#orcamento" class="btn btn-primary mt-5 w-full">Pedir esse volume</a>
+      <p class="mt-3 text-center text-xs text-muted">
+        Estimativa de referência. A disponibilidade é confirmada para o seu CEP.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/calculator';
+</script>

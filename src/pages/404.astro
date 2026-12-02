@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Página não encontrada | Imperador do Chopp"
+  description="A página que você procura não existe ou mudou de endereço."
+  path="/404"
+  noindex
+  showStickyCta={false}
+>
+  <section class="py-24">
+    <div class="container-x max-w-xl text-center">
+      <p class="eyebrow justify-center">Erro 404</p>
+      <h1 class="mt-4 text-5xl text-cream">Essa rodada acabou</h1>
+      <p class="mt-4 text-cream-dim">
+        A página que você procura não existe ou mudou de endereço. Volte ao início e escolha o seu
+        cenário.
+      </p>
+      <a href="/" class="btn btn-primary mt-8">Voltar ao início</a>
+    </div>
+  </section>
+</BaseLayout>

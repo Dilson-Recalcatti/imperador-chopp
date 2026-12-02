@@ -1,0 +1,37 @@
+---
+const steps = [
+  {
+    title: 'Conte o que você precisa',
+    text: 'Data, local, número de convidados e o ritmo da festa. Leva menos de dois minutos.',
+  },
+  {
+    title: 'Receba volume e proposta',
+    text: 'Confirmamos a disponibilidade para o seu CEP e enviamos o combo de barris com as condições.',
+  },
+  {
+    title: 'Confirme a entrega',
+    text: 'Data, janela de horário e ponto de descarga combinados. No dia, é só servir.',
+  },
+];
+---
+<section class="border-y border-line/60 bg-ink-soft/60 py-16 sm:py-20">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Como funciona</p>
+      <h2 class="mt-3 text-3xl leading-tight text-cream sm:text-4xl">Do cálculo à entrega, sem telefone sem fim</h2>
+    </div>
+    <ol class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <li class="relative rounded-2xl border border-line bg-ink p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 font-display text-sm text-gold-soft">
+              {index + 1}
+            </span>
+            <h3 class="mt-4 text-lg text-cream">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-cream-dim">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
