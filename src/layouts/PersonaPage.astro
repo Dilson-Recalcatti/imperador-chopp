@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import BenefitGrid from '../components/BenefitGrid.astro';
+import Calculator from '../components/Calculator.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Faq from '../components/Faq.astro';
+import LeadForm from '../components/LeadForm.astro';
+import type { Persona } from '../data/personas';
+
+type Props = { persona: Persona };
+const { persona } = Astro.props;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: persona.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title={persona.metaTitle}
+  description={persona.metaDescription}
+  path={`/${persona.slug}`}
+  jsonLd={faqJsonLd}
+>
+  <Hero
+    eyebrow={persona.eyebrow}
+    title={persona.title}
+    highlight={persona.highlight}
+    description={persona.description}
+    audience={persona.audience}
+    primaryLabel="Calcular volume"
+    secondaryLabel="Pedir orçamento"
+  />
+
+  <TrustBar />
+
+  <BenefitGrid
+    benefits={persona.benefits}
+    eyebrow={persona.eyebrow}
+    title={`Feito para ${persona.navLabel.toLowerCase()}`}
+    description="O essencial para decidir sem depender de tentativa e erro."
+  />
+
+  <Calculator />
+
+  <HowItWorks />
+
+  <Faq items={persona.faq} />
+
+  <LeadForm
+    title={persona.formTitle}
+    context={persona.slug}
+    variant={persona.formVariant}
+    description="Sem compromisso: você recebe o volume sugerido, os valores e as condições para decidir."
+  />
+</BaseLayout>

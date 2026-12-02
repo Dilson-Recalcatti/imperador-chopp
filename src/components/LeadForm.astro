@@ -1,0 +1,239 @@
+---
+import { site, hasWhatsApp } from '../data/site';
+
+type Props = {
+  title: string;
+  variant?: 'evento' | 'b2b';
+  context?: string;
+  description?: string;
+};
+
+const {
+  title,
+  variant = 'evento',
+  context = 'site',
+  description = 'Preencha os dados e receba o orçamento com volume e condições. Respondemos pelo WhatsApp.',
+} = Astro.props;
+
+const isB2B = variant === 'b2b';
+---
+<section id="orcamento" class="scroll-mt-24 border-t border-line/60 bg-ink-soft py-16 sm:py-20" aria-labelledby="form-title">
+  <div class="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+    <div>
+      <p class="eyebrow">Orçamento</p>
+      <h2 id="form-title" class="mt-3 text-3xl leading-tight text-cream sm:text-4xl">{title}</h2>
+      <p class="mt-4 max-w-md text-base leading-relaxed text-cream-dim">{description}</p>
+
+      <dl class="mt-8 space-y-4 text-sm">
+        <div class="flex gap-3">
+          <dt class="font-semibold text-cream">1.</dt>
+          <dd class="text-cream-dim">Você envia os dados do evento ou do negócio.</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="font-semibold text-cream">2.</dt>
+          <dd class="text-cream-dim">Confirmamos disponibilidade para o seu CEP.</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="font-semibold text-cream">3.</dt>
+          <dd class="text-cream-dim">Você recebe volume sugerido, valores e condições.</dd>
+        </div>
+      </dl>
+
+      <p class="mt-8 text-xs leading-relaxed text-muted">
+        Seus dados são usados apenas para responder este pedido, conforme a
+        <a href="/privacidade" class="text-gold-soft underline underline-offset-2">Política de Privacidade</a>.
+      </p>
+    </div>
+
+    <div class="card p-6 sm:p-8">
+      <form
+        data-lead-form
+        data-endpoint={site.formsEndpoint}
+        data-context={context}
+        novalidate
+        class="space-y-5"
+      >
+        <input type="hidden" name="origem" value={context} />
+        <input type="hidden" name="variante" value={variant} />
+        <input type="hidden" name="utm" data-utm value="" />
+
+        <div
+          class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+          aria-hidden="true"
+        >
+          <label for="website">Não preencha este campo</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="nome" class="label">Nome *</label>
+            <input
+              id="nome"
+              name="nome"
+              class="field"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="2"
+              aria-describedby="nome-error"
+            />
+            <p id="nome-error" data-error-for="nome" class="mt-1 text-xs text-danger" hidden></p>
+          </div>
+
+          <div>
+            <label for="whatsapp" class="label">WhatsApp *</label>
+            <input
+              id="whatsapp"
+              name="whatsapp"
+              class="field"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="(11) 99999-9999"
+              required
+              aria-describedby="whatsapp-error"
+            />
+            <p id="whatsapp-error" data-error-for="whatsapp" class="mt-1 text-xs text-danger" hidden></p>
+          </div>
+
+          <div>
+            <label for="email" class="label">E-mail</label>
+            <input
+              id="email"
+              name="email"
+              class="field"
+              type="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+            <p id="email-error" data-error-for="email" class="mt-1 text-xs text-danger" hidden></p>
+          </div>
+
+          <div>
+            <label for="cidade" class="label">Cidade / CEP *</label>
+            <input
+              id="cidade"
+              name="cidade"
+              class="field"
+              type="text"
+              autocomplete="postal-code"
+              placeholder="Ex.: São Paulo — 01000-000"
+              required
+              aria-describedby="cidade-error"
+            />
+            <p id="cidade-error" data-error-for="cidade" class="mt-1 text-xs text-danger" hidden></p>
+          </div>
+
+          {
+            isB2B ? (
+              <div class="sm:col-span-2">
+                <label for="empresa" class="label">Empresa *</label>
+                <input
+                  id="empresa"
+                  name="empresa"
+                  class="field"
+                  type="text"
+                  autocomplete="organization"
+                  required
+                  aria-describedby="empresa-error"
+                />
+                <p id="empresa-error" data-error-for="empresa" class="mt-1 text-xs text-danger" hidden />
+              </div>
+            ) : (
+              <>
+                <div>
+                  <label for="data-evento" class="label">Data do evento *</label>
+                  <input
+                    id="data-evento"
+                    name="data_evento"
+                    class="field"
+                    type="date"
+                    required
+                    aria-describedby="data-evento-error"
+                  />
+                  <p id="data-evento-error" data-error-for="data_evento" class="mt-1 text-xs text-danger" hidden />
+                </div>
+                <div>
+                  <label for="convidados" class="label">Convidados</label>
+                  <input
+                    id="convidados"
+                    name="convidados"
+                    class="field"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="5000"
+                    placeholder="Ex.: 80"
+                    aria-describedby="convidados-error"
+                  />
+                  <p id="convidados-error" data-error-for="convidados" class="mt-1 text-xs text-danger" hidden />
+                </div>
+              </>
+            )
+          }
+
+          <div class="sm:col-span-2">
+            <label for="mensagem" class="label">Conte mais (opcional)</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              class="field min-h-24 resize-y"
+              rows="3"
+              placeholder={isB2B ? 'Região de atuação, volume médio, estrutura...' : 'Local, horário, tipo de evento...'}
+            ></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="flex items-start gap-3 text-sm text-cream-dim">
+            <input
+              id="consent"
+              name="consent"
+              type="checkbox"
+              required
+              class="mt-1 h-5 w-5 shrink-0 accent-[#d4a72c]"
+              aria-describedby="consent-error"
+            />
+            <span>
+              Autorizo o contato pelo WhatsApp/e-mail e o uso dos meus dados para este orçamento,
+              nos termos da LGPD. *
+            </span>
+          </label>
+          <p id="consent-error" data-error-for="consent" class="mt-1 text-xs text-danger" hidden></p>
+        </div>
+
+        <p data-form-status role="status" aria-live="polite" class="text-sm"></p>
+
+        <button type="submit" class="btn btn-primary w-full">
+          <span data-submit-label>{isB2B ? 'Enviar dados da parceria' : 'Enviar pedido de orçamento'}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <p class="text-center text-xs text-muted">
+          {hasWhatsApp ? 'Prefere falar agora? O botão de WhatsApp fica no topo da página.' : 'Retornamos em horário comercial.'}
+        </p>
+      </form>
+
+      <div data-form-success hidden tabindex="-1" class="outline-none">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 text-gold-soft" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="mt-5 text-2xl text-cream">Pedido registrado</h3>
+        <p class="mt-3 text-sm leading-relaxed text-cream-dim" data-success-text>
+          Recebemos seus dados. O time confirma a disponibilidade e responde com o orçamento.
+        </p>
+        <a data-success-wa href="/#orcamento" hidden class="btn btn-primary mt-6 w-full">Abrir WhatsApp</a>
+        <p class="mt-4 text-xs text-muted">Se preferir, envie também para {site.email || 'o time comercial'}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/forms';
+</script>

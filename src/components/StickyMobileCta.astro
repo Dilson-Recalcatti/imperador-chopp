@@ -1,0 +1,13 @@
+---
+const quoteHref = Astro.url.pathname === '/' ? '#orcamento' : '/#orcamento';
+---
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/95 p-2.5 backdrop-blur lg:hidden"
+  role="region"
+  aria-label="Ações rápidas"
+>
+  <div class="flex gap-2">
+    <a href="#calculadora" class="btn btn-ghost flex-1 !min-h-11 !px-3 !text-sm">Calcular</a>
+    <a href={quoteHref} class="btn btn-primary flex-1 !min-h-11 !px-3 !text-sm">Pedir orçamento</a>
+  </div>
+</div>

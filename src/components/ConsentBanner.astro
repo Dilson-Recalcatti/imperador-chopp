@@ -1,0 +1,92 @@
+---
+import { site } from '../data/site';
+
+const hasAnalytics = Boolean(site.ga4 || site.gtm || site.metaPixel);
+---
+{
+  hasAnalytics && (
+    <section
+      data-consent-banner
+      data-ga4={site.ga4}
+      data-gtm={site.gtm}
+      data-pixel={site.metaPixel}
+      hidden
+      aria-label="Preferências de cookies"
+      class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface p-4 shadow-2xl"
+    >
+      <div class="container-x flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="max-w-2xl text-sm text-cream-dim">
+          Usamos cookies para medir o desempenho das campanhas. Você escolhe se aceita. Saiba mais na{' '}
+          <a href="/privacidade" class="text-gold-soft underline underline-offset-2">
+            Política de Privacidade
+          </a>.
+        </p>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" data-consent="denied" class="btn btn-ghost !min-h-10 !px-4 !text-sm">
+            Recusar
+          </button>
+          <button type="button" data-consent="granted" class="btn btn-primary !min-h-10 !px-4 !text-sm">
+            Aceitar
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const KEY = 'imperador-consent-v1';
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+
+  function loadAnalytics() {
+    if (!banner) return;
+    const { ga4, gtm, pixel } = banner.dataset;
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+
+    if (gtm) {
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`;
+      document.head.appendChild(s);
+    }
+
+    if (ga4) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`;
+      document.head.appendChild(s);
+      const inline = document.createElement('script');
+      inline.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}');`;
+      document.head.appendChild(inline);
+    }
+
+    if (pixel) {
+      const inline = document.createElement('script');
+      inline.textContent = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixel}');fbq('track','PageView');`;
+      document.head.appendChild(inline);
+    }
+  }
+
+  if (banner) {
+    const stored = localStorage.getItem(KEY);
+    if (!stored) banner.hidden = false;
+    if (stored === 'granted') loadAnalytics();
+
+    banner.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const choice = target.closest<HTMLElement>('[data-consent]')?.dataset.consent;
+      if (!choice) return;
+      localStorage.setItem(KEY, choice);
+      banner.hidden = true;
+      if (choice === 'granted') loadAnalytics();
+    });
+
+    document.querySelectorAll('[data-consent-reopen]').forEach((button) => {
+      button.addEventListener('click', () => {
+        banner.hidden = false;
+      });
+    });
+  }
+</script>

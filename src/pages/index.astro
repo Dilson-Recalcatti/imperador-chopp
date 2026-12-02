@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import Calculator from '../components/Calculator.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import BenefitGrid from '../components/BenefitGrid.astro';
+import Faq from '../components/Faq.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { personas } from '../data/personas';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'Vocês entregam na minha região?',
+    a: 'O atendimento é confirmado por CEP. Informe a cidade e o CEP no formulário e o time responde com a disponibilidade para a data do seu evento.',
+  },
+  {
+    q: 'Como calculo a quantidade de chopp?',
+    a: 'Use a calculadora desta página: ela considera convidados, duração da festa e ritmo de consumo, com 10% de folga. O time ajusta o combo de barris no orçamento.',
+  },
+  {
+    q: 'Com quanta antecedência devo reservar?',
+    a: 'Depende da agenda e da região. Datas concorridas, como casamentos e fim de ano, pedem reserva antecipada. Consulte a disponibilidade antes de fechar outros fornecedores.',
+  },
+  {
+    q: 'A chopeira está inclusa no pedido?',
+    a: 'A chopeira pode ser incluída. Equipamento, instalação e retirada são detalhados no orçamento, sem custo surpresa.',
+  },
+  {
+    q: 'Como funciona o pagamento?',
+    a: 'As formas e os prazos são informados no orçamento. É possível pagar na entrega ou antecipado para garantir a reserva, conforme o pedido.',
+  },
+  {
+    q: 'Vocês vendem bebida alcoólica para menores?',
+    a: 'Não. A venda e o consumo são permitidos apenas para maiores de 18 anos, com apresentação de documento quando solicitado. Beba com moderação.',
+  },
+];
+
+const benefits = [
+  {
+    title: 'Volume sem chute',
+    text: 'A calculadora transforma convidados e horas de festa em litros e barris. Menos sobra, menos falta.',
+  },
+  {
+    title: 'Entrega combinada',
+    text: 'Data, janela de horário e ponto de descarga acertados antes. O evento não para esperando caminhão.',
+  },
+  {
+    title: 'Condições por escrito',
+    text: 'Você recebe itens, quantidades e valores no orçamento. Nada de combinar só por mensagem solta.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    faqJsonLd,
+    {
+      '@type': 'Organization',
+      name: site.name,
+      url: site.url,
+      logo: new URL('/favicon.svg', site.url).toString(),
+      taxID: site.cnpj,
+      areaServed: 'BR',
+      description: site.description,
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Imperador do Chopp | Chopp para eventos, bares e distribuidores"
+  description="Calcule o volume de chopp do seu evento, consulte a entrega pelo CEP e peça orçamento. Atendimento para casamentos, empresas, bares, festas e distribuidores."
+  path="/"
+  jsonLd={businessJsonLd}
+>
+  <Hero
+    eyebrow="Chopp para eventos, bares e distribuidores"
+    title="O chopp certo"
+    highlight="para o seu evento"
+    description="Casamento, confraternização, bar ou festa universitária: calcule o volume, consulte a entrega para o seu CEP e receba uma proposta sem enrolação."
+    primaryLabel="Calcular meu chopp"
+    secondaryLabel="Pedir orçamento"
+  />
+
+  <TrustBar />
+
+  <section id="personas" class="scroll-mt-24 py-16 sm:py-20" aria-labelledby="personas-title">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Escolha o seu cenário</p>
+        <h2 id="personas-title" class="mt-3 text-3xl leading-tight text-cream sm:text-4xl">
+          Cada evento tem um jeito de servir
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-cream-dim">
+          A página de cada perfil já traz o volume típico, as dúvidas mais comuns e o formulário
+          certo para o seu caso.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          personas.map((persona) => (
+            <a
+              href={`/${persona.slug}`}
+              class:list={[
+                'card group relative overflow-hidden bg-gradient-to-br p-6 transition-colors hover:border-gold/50',
+                persona.gradient,
+              ]}
+            >
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-soft">
+                {persona.eyebrow}
+              </p>
+              <h3 class="mt-3 text-2xl text-cream">{persona.navLabel}</h3>
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-cream-dim">
+                {persona.description}
+              </p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-soft">
+                Ver solução
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Calculator />
+
+  <HowItWorks />
+
+  <BenefitGrid
+    benefits={benefits}
+    eyebrow="Sem surpresa"
+    title="O básico bem feito"
+    description="Três coisas que mudam a experiência de comprar chopp para um evento."
+  />
+
+  <Faq items={faq} />
+
+  <LeadForm
+    title="Peça seu orçamento"
+    context="home"
+    description="Conte a data, o local e o número de convidados. O time confirma a disponibilidade e responde com volume e condições."
+  />
+</BaseLayout>

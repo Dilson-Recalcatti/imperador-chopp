@@ -1,0 +1,30 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import type { Benefit } from '../data/personas';
+
+type Props = { benefits: Benefit[]; eyebrow?: string; title?: string; description?: string };
+const {
+  benefits,
+  eyebrow = 'Por que o Imperador',
+  title = 'O que muda no seu evento',
+  description,
+} = Astro.props;
+---
+<section class="py-16 sm:py-20">
+  <div class="container-x">
+    <SectionHeading eyebrow={eyebrow} title={title} description={description} />
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.map((benefit, index) => (
+          <article class="card p-6">
+            <span class="font-display text-sm text-gold-soft" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-3 text-xl text-cream">{benefit.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-cream-dim">{benefit.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

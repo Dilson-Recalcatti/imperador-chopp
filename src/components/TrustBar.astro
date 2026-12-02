@@ -1,0 +1,25 @@
+---
+import { trustItems } from '../data/site';
+---
+<section class="border-b border-line/60 bg-ink-soft/60" aria-label="Por que comprar com o Imperador">
+  <div class="container-x grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">
+    {
+      trustItems.map((item) => (
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold-soft"
+            aria-hidden="true"
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6.2 4.6 9 10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-cream">{item.title}</p>
+            <p class="mt-0.5 text-xs leading-relaxed text-muted">{item.text}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
