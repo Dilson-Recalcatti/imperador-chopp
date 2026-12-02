@@ -61,7 +61,7 @@ Rotas auditadas: `/`, `/noivas`, `/corporate`, `/bares`, `/universitarios`, `/di
 ## Riscos e pendências
 
 1. **Preview Netlify não publicado:** faltam `NETLIFY_AUTH_TOKEN` e `NETLIFY_SITE_ID`. Os workflows estão prontos e ficam verdes com aviso até a configuração.
-2. **CI ainda não executado no GitHub:** os resultados acima são locais. O primeiro run do PR valida em runner Linux.
+2. **CI executado no PR #1:** os três jobs passaram (qualidade 42s, Playwright 2m26s, Lighthouse 2m15s). O artifact do Lighthouse foi corrigido para incluir pasta oculta e é revalidado no run seguinte.
 3. **Somente Chromium:** Firefox e WebKit não foram testados neste sprint.
 4. **Endpoint de formulário mockado:** o POST real depende do CRM/endpoint do cliente.
 5. **CSP com `'unsafe-inline'`:** necessário para os scripts de analytics injetados; endurecer com nonce/hash na próxima etapa.
@@ -72,8 +72,8 @@ Rotas auditadas: `/`, `/noivas`, `/corporate`, `/bares`, `/universitarios`, `/di
 
 | Critério | Status |
 | --- | --- |
-| Repo inicializado | Pendente de criação no GitHub (código pronto) |
-| CI: lint, type-check, Lighthouse, axe, Playwright, preview | Configurado; execução no GitHub pendente |
+| Repo inicializado | Entregue: `Dilson-Recalcatti/imperador-chopp` (privado) |
+| CI: lint, type-check, Lighthouse, axe, Playwright, preview | CI verde no PR #1; preview aguarda secrets da Netlify |
 | 5 LPs de persona + B2B | Entregue (6 rotas) |
 | Wireframes baixa/alta fidelidade | `docs/wireframes.md` + site implementado |
 | Design system | `docs/design-system.md` + tokens/componentes |
