@@ -1,0 +1,97 @@
+---
+import { nav, site, hasWhatsApp } from '../data/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="mt-20 border-t border-line bg-ink-soft">
+  <div class="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <Logo />
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+        Chopp de qualidade para eventos, bares e momentos especiais. Consulte disponibilidade para
+        o seu CEP.
+      </p>
+      <p class="mt-4 text-xs text-muted">CNPJ {site.cnpj}</p>
+    </div>
+
+    <nav aria-label="Páginas por perfil">
+      <h2 class="font-display text-lg text-cream">Para quem é</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          nav.slice(1).map((item) => (
+            <li>
+              <a href={item.href} class="text-cream-dim transition-colors hover:text-gold-soft">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-display text-lg text-cream">Contato</h2>
+      <ul class="mt-4 space-y-2 text-sm text-cream-dim">
+        {
+          hasWhatsApp ? (
+            <li>
+              <a
+                href={`https://wa.me/${site.whatsapp}`}
+                class="transition-colors hover:text-gold-soft"
+                rel="noopener"
+              >
+                WhatsApp
+              </a>
+            </li>
+          ) : (
+            <li>
+              <a href="/#orcamento" class="transition-colors hover:text-gold-soft">
+                Pedir orçamento
+              </a>
+            </li>
+          )
+        }
+        {site.phoneDisplay && <li>{site.phoneDisplay}</li>}
+        {
+          site.email && (
+            <li>
+              <a href={`mailto:${site.email}`} class="transition-colors hover:text-gold-soft">
+                {site.email}
+              </a>
+            </li>
+          )
+        }
+        <li>Atendimento mediante consulta de CEP.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-cream">Legal</h2>
+      <ul class="mt-4 space-y-2 text-sm text-cream-dim">
+        <li>
+          <a href="/privacidade" class="transition-colors hover:text-gold-soft">
+            Política de Privacidade
+          </a>
+        </li>
+        <li>
+          <button type="button" data-consent-reopen class="text-left transition-colors hover:text-gold-soft">
+            Preferências de cookies
+          </button>
+        </li>
+        <li>
+          <a href="/#orcamento" class="transition-colors hover:text-gold-soft">Fale com a gente</a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-muted">
+        Venda de bebida alcoólica proibida para menores de 18 anos. Beba com moderação.
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-line/70">
+    <div class="container-x flex flex-col gap-2 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name}. Todos os direitos reservados.</p>
+      <p>Site desenvolvido para conversão, performance e acessibilidade.</p>
+    </div>
+  </div>
+</footer>

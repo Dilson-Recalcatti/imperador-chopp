@@ -1,0 +1,33 @@
+---
+type Props = { class?: string };
+const { class: className = '' } = Astro.props;
+---
+<span class:list={['inline-flex items-center gap-2.5', className]}>
+  <svg
+    viewBox="0 0 48 32"
+    class="h-7 w-10 shrink-0"
+    fill="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M3 27h42l-3.4-17-9.6 6.4L24 3l-8 13.4L6.4 10 3 27Z"
+      fill="url(#crown-gold)"
+      stroke="#E9C46A"
+      stroke-width="1.4"
+      stroke-linejoin="round"></path>
+    <circle cx="24" cy="3" r="2.2" fill="#F0B24A"></circle>
+    <circle cx="6.4" cy="10" r="1.8" fill="#F0B24A"></circle>
+    <circle cx="41.6" cy="10" r="1.8" fill="#F0B24A"></circle>
+    <defs>
+      <linearGradient id="crown-gold" x1="24" y1="3" x2="24" y2="27" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F0B24A"></stop>
+        <stop offset="1" stop-color="#C9971F"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class="font-display text-[1.05rem] tracking-[0.18em] text-cream">IMPERADOR</span>
+    <span class="mt-1 text-[0.6rem] font-semibold tracking-[0.34em] text-gold-soft">DO CHOPP</span>
+  </span>
+</span>

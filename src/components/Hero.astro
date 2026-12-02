@@ -1,0 +1,105 @@
+---
+type Props = {
+  eyebrow: string;
+  title: string;
+  highlight: string;
+  description: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  audience?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  highlight,
+  description,
+  primaryHref = '#calculadora',
+  primaryLabel = 'Calcular meu chopp',
+  secondaryHref = '#orcamento',
+  secondaryLabel = 'Pedir orçamento',
+  audience,
+} = Astro.props;
+---
+<section class="glow-gold relative overflow-hidden border-b border-line/60">
+  <div class="container-x grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+    <div>
+      <p class="eyebrow">
+        <span class="h-px w-6 bg-gold/70" aria-hidden="true"></span>
+        {eyebrow}
+      </p>
+      <h1 class="mt-5 text-4xl leading-[1.05] text-cream sm:text-5xl lg:text-6xl">
+        {title}
+        <span class="block text-gold-soft">{highlight}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-cream-dim sm:text-lg">
+        {description}
+      </p>
+      {audience && <p class="mt-3 text-sm text-muted">{audience}</p>}
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={primaryHref} class="btn btn-primary">{primaryLabel}</a>
+        <a href={secondaryHref} class="btn btn-ghost">{secondaryLabel}</a>
+      </div>
+      <p class="mt-4 text-xs text-muted">
+        Sem compromisso. Você recebe volume sugerido e condições antes de fechar.
+      </p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
+      <div
+        class="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-gold/20 via-transparent to-amber/10 blur-2xl"
+      >
+      </div>
+      <div class="card relative overflow-hidden p-8">
+        <div
+          class="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style="background-image:radial-gradient(circle at 1px 1px, #f7f1e3 1px, transparent 0);background-size:18px 18px"
+        >
+        </div>
+        <div class="relative flex items-center justify-between text-xs uppercase tracking-[0.2em] text-muted">
+          <span>Reserva de chopp</span>
+          <span class="text-gold-soft">18+</span>
+        </div>
+
+        <svg viewBox="0 0 320 240" class="relative mt-4 w-full" role="presentation">
+          <defs>
+            <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#3a2c17"></stop>
+              <stop offset="0.5" stop-color="#241b0f"></stop>
+              <stop offset="1" stop-color="#171009"></stop>
+            </linearGradient>
+            <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#F5C55C"></stop>
+              <stop offset="1" stop-color="#C98A16"></stop>
+            </linearGradient>
+          </defs>
+          <ellipse cx="150" cy="214" rx="112" ry="12" fill="#000" opacity="0.45"></ellipse>
+          <rect x="62" y="52" width="150" height="150" rx="26" fill="url(#barrel)" stroke="#5a4522"></rect>
+          <rect x="78" y="66" width="118" height="122" rx="18" fill="#1d150c" opacity="0.6"></rect>
+          <path d="M96 188V92c0-8 6-14 14-14h54c8 0 14 6 14 14v96" fill="url(#beer)" opacity="0.9"></path>
+          <rect x="96" y="82" width="82" height="18" rx="9" fill="#FFF3D0" opacity="0.9"></rect>
+          <circle cx="137" cy="132" r="22" fill="#0b0a08" opacity="0.18"></circle>
+          <path d="M127 132h20M137 122v20" stroke="#7a4f0d" stroke-width="4" stroke-linecap="round" opacity="0.55"></path>
+          <rect x="212" y="96" width="52" height="86" rx="14" fill="#2a2013" stroke="#5a4522"></rect>
+          <rect x="222" y="108" width="32" height="62" rx="8" fill="url(#beer)" opacity="0.85"></rect>
+          <rect x="222" y="104" width="32" height="10" rx="5" fill="#FFF3D0" opacity="0.9"></rect>
+          <path d="M232 96c0-10 6-18 14-22" stroke="#E9C46A" stroke-width="3" stroke-linecap="round" opacity="0.6"></path>
+        </svg>
+
+        <div class="relative mt-2 grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl border border-line bg-black/20 p-3">
+            <p class="font-semibold text-cream">Volume calculado</p>
+            <p class="mt-1 text-muted">convidados × duração</p>
+          </div>
+          <div class="rounded-xl border border-line bg-black/20 p-3">
+            <p class="font-semibold text-cream">Entrega combinada</p>
+            <p class="mt-1 text-muted">data e janela de horário</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
